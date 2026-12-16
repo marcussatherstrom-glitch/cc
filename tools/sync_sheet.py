@@ -21,7 +21,7 @@ for r in kort:
     r={k.strip():clean(v) for k,v in r.items() if k}
     if not r.get('key'): continue
     r['fordelar']=' | '.join(r[k] for k in ('fordel_1','fordel_2','fordel_3','fordel_4') if r.get(k))
-    r['fakta']=' | '.join(r[k] for k in ('fakta_1','fakta_2','fakta_3','fakta_4','fakta_5') if r.get(k))
+    r['fakta']=' | '.join(r[k] for k in ('fakta_1','fakta_2','fakta_3','fakta_4','fakta_5','fakta_6') if r.get(k))
     r['aktiv']=r.get('aktiv','ja').lower() or 'ja'
     if not r.get('betyg'): r['betyg']='5'
     out.append(r)
