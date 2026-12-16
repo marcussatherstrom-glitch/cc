@@ -12,6 +12,7 @@ def esc(x): return html.escape(x,quote=True)
 def write(path,h):
     from urllib.parse import unquote
     path=unquote(path)
+    h=re.sub(r'<p>\s*</p>\s*','',h)
     if path.endswith('/'):
         for k in CARDS:  # varje kort bara en gång per sida
             c=card(k)
@@ -46,9 +47,39 @@ def card(k):
 def cards_for_table(tid): return ''.join(card(k) for k in TABLES.get(str(tid),[]))
 def cards_html(keys): return '<div class="cards">%s</div>'%''.join(card(k) for k in keys)
 
+BLKT=r'(?:h[1-6]|ul|ol|li|p|hr|table|thead|tbody|tr|td|th|div|blockquote|figure)'
+def tidy(c):
+    # städar WordPress-autop-rester: <br> mellan block, <p> runt block, överblivna </p>
+    for _ in range(4):
+        c=c.replace('\t',' ')
+        c=re.sub(r'(?:<br\s*/?>\s*)+(?=</?%s\b)'%BLKT,'',c)
+        c=re.sub(r'(</%s>|<hr[^>]*>)\s*(?:<br\s*/?>\s*)+'%BLKT,r'\1',c)
+        c=re.sub(r'<p(?:\s[^>]*)?>\s*(?=<(?:h[1-6]|ul|ol|hr|table|div|blockquote|figure)\b)','',c)
+        c=re.sub(r'(</(?:h[1-6]|ul|ol|table|div|blockquote|figure)>|<hr[^>]*>)\s*</p>',r'\1',c)
+        c=re.sub(r'</p>\s*</p>','</p>',c)
+        c=re.sub(r'<p(?:\s[^>]*)?>\s*(?:<br\s*/?>)?\s*</p>','',c)
+    return c
+def reparse(c):
+    # låter en riktig HTML-parser rätta nästling (p i p, block i p, överblivna </p>) och tar bort tomma stycken
+    import lxml.html as LH
+    if not c.strip(): return c
+    root=LH.fragment_fromstring(c,create_parent='div')
+    for p in list(root.iter('p')):
+        if not (p.text or '').strip() and not len(p) and not (p.tail or '').strip() is None and False: pass
+        if not (p.text_content() or '').strip() and not p.xpath('.//img|.//iframe|.//svg|.//a'):
+            par=p.getparent()
+            if par is not None:
+                if p.tail:
+                    prev=p.getprevious()
+                    if prev is not None: prev.tail=(prev.tail or '')+p.tail
+                    else: par.text=(par.text or '')+p.tail
+                par.remove(p)
+    out=(root.text or '')+''.join(LH.tostring(e,encoding='unicode') for e in root)
+    return out
 def render(c):
+    c=tidy(c)
     c=re.sub(r'(@@T:\d+@@)(?:\s*\1)+',r'\1',c)  # samma tabell två gånger i rad i WP-exporten
-    return re.sub(r'@@T:(\d+)@@',lambda m:cards_for_table(m.group(1)),c)
+    return reparse(tidy(re.sub(r'@@T:(\d+)@@',lambda m:cards_for_table(m.group(1)),c)))
 
 SIDOR=json.load(open(OUT+'/content/sidor.json',encoding='utf-8'))
 for p in SIDOR: p['content']=p['body']
