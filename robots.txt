@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /till/
+Sitemap: https://brakreditkort.se/sitemap.xml

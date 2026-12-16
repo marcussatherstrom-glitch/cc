@@ -1,0 +1,34 @@
+ErrorDocument 404 /404.html
+Options -Indexes
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+Redirect 302 /till/norwegian-kreditkort https://go.adt256.com/t/t?a=1915357986&as=1340726847&t=2&tk=1
+Redirect 302 /till/remember-kreditkort https://track.adtraction.com/t/t?a=1882086706&as=1340726847&t=2&tk=1
+Redirect 302 /till/santander-kreditkort https://track.adtraction.com/t/t?a=1057230978&as=1340726847&t=2&tk=1&url=https://kortio.se/santander-consumer-bank/mitt-kort-fran-santander-consumer-bank/
+Redirect 302 /till/traveller-kreditkort https://go.adt246.net/t/t?a=43118360&as=1340726847&t=2&tk=1&url=https://www.marginalen.se/privat/banktjanster/kort-och-betalningar/marginalen-traveller/
+Redirect 302 /till/marginalen-gold https://go.adt246.net/t/t?a=43118360&as=1340726847&t=2&tk=1&url=https://www.marginalen.se/privat/banktjanster/kort-och-betalningar/marginalen-gold/
+Redirect 302 /till/OKQ8 https://track.adtraction.com/t/t?a=1305088653&as=1340726847&t=2&tk=1&url=https://www.okq8.se/kort-lan/visa-kreditkort/
+Redirect 302 /till/revolut https://www.revolut.com/sv-SE/aff/1943448_brakreditkort_?irgwc=1&p=i&ext=1943448_
+Redirect 302 /till/ica-student https://track.adtraction.com/t/t?a=1057230978&as=1340726847&t=2&tk=1&url=https://kortio.se/ica-banken/ica-banken-bankkort-/
+Redirect 302 /till/collector-easycard https://track.adtraction.com/t/t?a=1057230978&as=1340726847&t=2&tk=1
+Redirect 302 /till/komplett-kreditkort https://track.adtraction.com/t/t?a=1233068417&as=1340726847&t=2&tk=1&url=https://www.komplettbank.se/kreditkort/
+Redirect 302 /till/pfc https://track.adtraction.com/t/t?a=1340648995&as=1340726847&t=2&tk=1
+Redirect 302 /till/revolut-metal https://revolut.ngih.net/jg7LZ
+Redirect 302 /till/ecster https://track.adtraction.com/t/t?a=1057230978&as=1340726847&t=2&tk=1&url=https://kortio.se/ecster/ecster/
+Redirect 302 /till/rebilla-kreditkort https://www.rebilla.com/se/rebilla-card-onboarding/onboarding/#/card/apply
+Redirect 302 /till/lunar-kreditkort https://lunar.app/se/
+Redirect 302 /till/revolut-premium https://revolut.ngih.net/6j3JE
+Redirect 302 /till/shell https://track.adtraction.com/t/t?a=1057230978&as=1340726847&t=2&tk=1&url=https://kortio.se/ikano-bank/shell-mastercard/
+Redirect 302 /till/preem-mastercard https://track.adtraction.com/t/t?a=1057230978&as=1340726847&t=2&tk=1&url=https://kortio.se/ikano-bank/preem-mastercard/
+Redirect 302 /till/extralanet https://go.adt267.com/t/t?a=1340812812&as=1340726847&t=2&tk=1
+Redirect 302 /till/circle-k-mastercard https://track.adtraction.com/t/t?a=1057230978&as=1340726847&t=2&tk=1&url=https://kortio.se/seb-kort/circle-k-mastercard/
+Redirect 302 /till/qred https://go.adt228.com/t/t?a=1149630444&as=1340726847&t=2&tk=1&url=https://www.qred.se/foretagskort
+Redirect 302 /till/rocker https://track.adtraction.com/t/t?a=1697258929&as=1340726847&t=2&tk=1
+Redirect 302 /till/kort-startsida https://track.adtraction.com/t/t?a=1697258929&as=1340726847&t=2&tk=1&epi=index
+Redirect 302 /till/approva https://go.adt228.com/t/t?a=1149630444&as=1340726847&t=2&tk=1
+Redirect 302 /till/ferratum https://go.adt212.net/t/t?a=679911485&as=1340726847&t=2&tk=1
+Redirect 302 /till/gekaskortet https://track.adtraction.com/t/t?a=1057230978&as=1340726847&t=2&tk=1&url=https://kortio.se/kort/gekaskortet/
+Redirect 302 /till/wallester https://business.wallester.com/atrk?c=66fd4850-e12e-43d3-b9dc-5a83d5966b79&promo=direct_link
+Redirect 302 /till/coop-kreditkort https://go.adt253.net/t/t?a=1658619029&as=1340726847&t=2&tk=1
