@@ -12,6 +12,11 @@ def esc(x): return html.escape(x,quote=True)
 def write(path,h):
     from urllib.parse import unquote
     path=unquote(path)
+    if path.endswith('/'):
+        for k in CARDS:  # varje kort bara en gång per sida
+            c=card(k)
+            if c and h.count(c)>1:
+                i=h.index(c)+len(c); h=h[:i]+h[i:].replace(c,'')
     p=OUT+path+('index.html' if path.endswith('/') else '')
     os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(h)
 def img(u):
@@ -41,7 +46,9 @@ def card(k):
 def cards_for_table(tid): return ''.join(card(k) for k in TABLES.get(str(tid),[]))
 def cards_html(keys): return '<div class="cards">%s</div>'%''.join(card(k) for k in keys)
 
-def render(c): return re.sub(r'@@T:(\d+)@@',lambda m:cards_for_table(m.group(1)),c)
+def render(c):
+    c=re.sub(r'(@@T:\d+@@)(?:\s*\1)+',r'\1',c)  # samma tabell två gånger i rad i WP-exporten
+    return re.sub(r'@@T:(\d+)@@',lambda m:cards_for_table(m.group(1)),c)
 
 SIDOR=json.load(open(OUT+'/content/sidor.json',encoding='utf-8'))
 for p in SIDOR: p['content']=p['body']
