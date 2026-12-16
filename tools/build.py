@@ -187,7 +187,12 @@ os.rename(OUT+'/404.html/index.html',OUT+'/404x') if os.path.isdir(OUT+'/404.htm
 if os.path.isdir(OUT+'/404.html'): shutil.move(OUT+'/404x',OUT+'/404tmp.html'); shutil.rmtree(OUT+'/404.html'); os.rename(OUT+'/404tmp.html',OUT+'/404.html')
 
 # ---------- /till/ omdirigeringar ----------
-ht=['ErrorDocument 404 /404.html','Options -Indexes','RewriteEngine On','RewriteCond %{HTTPS} !=on','RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]','']
+ht=['ErrorDocument 404 /404.html','Options -Indexes','RewriteEngine On',
+    'RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]','RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]',
+    'RewriteCond %{HTTPS} !=on','RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]','',
+    '# gamla WordPress-adresser','Redirect 301 /sitemap_index.xml /sitemap.xml','Redirect 301 /wp-sitemap.xml /sitemap.xml','Redirect 301 /post-sitemap.xml /sitemap.xml','Redirect 301 /page-sitemap.xml /sitemap.xml','Redirect 301 /feed /nyheter/','']
+for r in rd('extra.csv'):
+    if r['aktiv']=='ja' and r['url']: ht.append('Redirect %s %s %s'%(r['kod'],r['path'],r['url']))
 for s,d in LINKS.items():
     if d['aktiv']!='ja' or not d['url']: continue
     u=d['url'].replace('http://','https://') if 'revolut.ngih' in d['url'] else d['url']

@@ -1,9 +1,19 @@
 ErrorDocument 404 /404.html
 Options -Indexes
 RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# gamla WordPress-adresser
+Redirect 301 /sitemap_index.xml /sitemap.xml
+Redirect 301 /wp-sitemap.xml /sitemap.xml
+Redirect 301 /post-sitemap.xml /sitemap.xml
+Redirect 301 /page-sitemap.xml /sitemap.xml
+Redirect 301 /feed /nyheter/
+
+Redirect 302 /kreditkortsguiden-resultat https://aslinkhub.com/?cid=2960&pid=47944&productGroup=BNCreditcard&media_id=106459
 Redirect 302 /till/norwegian-kreditkort https://go.adt256.com/t/t?a=1915357986&as=1340726847&t=2&tk=1
 Redirect 302 /till/remember-kreditkort https://track.adtraction.com/t/t?a=1882086706&as=1340726847&t=2&tk=1
 Redirect 302 /till/santander-kreditkort https://track.adtraction.com/t/t?a=1057230978&as=1340726847&t=2&tk=1&url=https://kortio.se/santander-consumer-bank/mitt-kort-fran-santander-consumer-bank/
