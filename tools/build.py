@@ -83,8 +83,8 @@ def render(c):
 
 SIDOR=json.load(open(OUT+'/content/sidor.json',encoding='utf-8'))
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import nya_sidor
-SIDOR+=nya_sidor.NEW
+import nya_sidor, nya_lan
+SIDOR+=nya_sidor.NEW+nya_lan.NEW
 for p in SIDOR: p['content']=p['body']
 PAGES=[p for p in SIDOR if p['typ']=='page']
 POSTS=sorted([p for p in SIDOR if p['typ']=='post'],key=lambda p:p['date'],reverse=True)
@@ -119,7 +119,7 @@ def header(cur):
     n=''.join('<a href="%s"%s>%s</a>'%(u,' class="on"' if u==cur else '',t) for u,t in NAV)
     dd='<div class="dd"><button type="button" class="ddb" aria-expanded="false">Kreditkort <span>▾</span></button><div class="ddm">%s</div></div>'%''.join('<a href="%s">%s</a>'%(u,t) for u,t in DROP)
     dd+='<div class="dd"><button type="button" class="ddb" aria-expanded="false">Recensioner <span>▾</span></button><div class="ddm">%s</div></div>'%''.join('<a href="%s">%s</a>'%(u,t) for u,t in RECS+GUIDER)
-    n+=dd+'<a href="/nyheter/">Nyheter</a><a href="/om-oss/">Om oss</a>'
+    n+=dd+'<a href="/lana-pengar/">Låna pengar</a><a href="/nyheter/">Nyheter</a><a href="/om-oss/">Om oss</a>'
     return ('<a class="skip" href="#main">Hoppa till innehållet</a><header class="top"><div class="wrap hd"><a class="logo" href="/">%s<span>Brakreditkort.se</span></a>'
             '<button class="burger" type="button" aria-label="Meny" aria-expanded="false">☰</button><nav class="nav">%s</nav></div></header>')%(LOGO,n)
 def footer():
