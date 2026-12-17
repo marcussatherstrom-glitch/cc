@@ -64,3 +64,9 @@ dialog{border:0;border-radius:12px;max-width:640px;width:92%;padding:0;box-shado
 .content li p{margin:0}
 .content ul,.content ol{padding-left:1.4em;margin:0 0 1em}
 .content li{margin:0 0 .5em}
+
+.kostar{background:#fff8ec;border-bottom:1px solid #f3d9a8;color:#5a4310;font-size:15px;padding:10px 0}.kostar strong{color:#7a4b00}
+table.facts{width:100%;border-collapse:collapse;margin:18px 0}table.facts th,table.facts td{border:1px solid #dde2e8;padding:9px 12px;text-align:left;vertical-align:top}table.facts tbody th{background:var(--gr);width:34%;font-weight:600}table.facts.wide thead th{background:var(--n);color:#fff}table.facts.wide tbody th{width:auto}
+.pc2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:16px 0}.pc2>div{background:var(--gr);border-radius:12px;padding:16px 20px}.pc2 h3{margin:0 0 8px;color:var(--n)}
+.srcbox{background:var(--gr);border-radius:12px;padding:16px 22px;margin:28px 0;font-size:15px}.srcbox h2{margin-top:0;font-size:20px}.small{font-size:14px;opacity:.8}
+@media(max-width:700px){table.facts th,table.facts td{padding:7px 8px;font-size:14px}table.facts tbody th{width:40%}}

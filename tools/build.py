@@ -82,6 +82,9 @@ def render(c):
     return reparse(tidy(re.sub(r'@@T:(\d+)@@',lambda m:cards_for_table(m.group(1)),c)))
 
 SIDOR=json.load(open(OUT+'/content/sidor.json',encoding='utf-8'))
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import nya_sidor
+SIDOR+=nya_sidor.NEW
 for p in SIDOR: p['content']=p['body']
 PAGES=[p for p in SIDOR if p['typ']=='page']
 POSTS=sorted([p for p in SIDOR if p['typ']=='post'],key=lambda p:p['date'],reverse=True)
@@ -100,6 +103,8 @@ def faq_html(fs):
 
 NAV=[('/','Brakreditkort.se'),('/kort/','Alla kreditkort')]
 DROP=[('/bra-kreditkort-med-bonus/','Kreditkort med bonus'),('/kreditkort-utan-avgift/','Kreditkort utan avgift'),('/kreditkort-med-cashback/','Kreditkort med cashback'),('/kreditkort-med-lag-ranta/','Kreditkort med låg ränta'),('/kreditkort-utan-uc/','Kreditkort utan UC'),('/kreditkort-utan-inkomst/','Kreditkort utan inkomst'),('/kreditkort-utan-valutapaslag/','Kreditkort utan valutapåslag'),('/basta-kreditkortet-pa-resan/','Bästa kreditkortet på resan'),('/kreditkort-student-basta/','Kreditkort för studenter'),('/basta-kreditkortet-for-rabatter/','Kreditkort för rabatter'),('/basta-bensinkorten/','Bensinkort'),('/foretagskort/','Företagskort'),('/betalkort/','Betalkort'),('/bankkort-barn/','Bankkort till barn'),('/betala-med-mobilen/','Betala med mobilen')]
+RECS=[('/klarna-kreditkort/','Klarna'),('/forex-kreditkort/','Forex'),('/seb-kreditkort/','SEB'),('/swedbank-kreditkort/','Swedbank'),('/sas-eurobonus-kreditkort/','SAS EuroBonus'),('/nordea-kreditkort/','Nordea')]
+GUIDER=[('/kreditkort-med-betalningsanmarkning/','Kreditkort med betalningsanmärkning'),('/kreditkort-med-lounge-access/','Kreditkort med lounge access'),('/ta-ut-pengar-med-kreditkort/','Ta ut pengar med kreditkort'),('/virtuellt-kreditkort/','Virtuellt kreditkort')]
 REVS=[('/kort/norwegian-kreditkort/','Norwegian Kreditkort'),('/kort/remember-kreditkort/','Re:member kreditkort'),('/kort/marginalen-traveller-kreditkort/','Marginalen Traveller'),('/kort/okq8-kreditkort/','OKQ8 kreditkort'),('/kort/revolut-standard/','Revolut Standard'),('/kort/komplett-kreditkort/','Komplett kreditkort'),('/kort/collector-easycard-kreditkort/','Collector Easycard'),('/kort/rocker-plus/','Rockerkort Plus'),('/kort/gekaskortet/','Gekåskortet')]
 LOGO='<svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><rect width="34" height="26" rx="4" fill="#38b24a"/><rect y="5" width="34" height="5" fill="#1d2a2f"/><rect x="4" y="16" width="14" height="3" rx="1.5" fill="#fff"/></svg>'
 def head(title,desc,path,schema=None,ogimg='',noindex=False):
@@ -113,6 +118,7 @@ def head(title,desc,path,schema=None,ogimg='',noindex=False):
 def header(cur):
     n=''.join('<a href="%s"%s>%s</a>'%(u,' class="on"' if u==cur else '',t) for u,t in NAV)
     dd='<div class="dd"><button type="button" class="ddb" aria-expanded="false">Kreditkort <span>▾</span></button><div class="ddm">%s</div></div>'%''.join('<a href="%s">%s</a>'%(u,t) for u,t in DROP)
+    dd+='<div class="dd"><button type="button" class="ddb" aria-expanded="false">Recensioner <span>▾</span></button><div class="ddm">%s</div></div>'%''.join('<a href="%s">%s</a>'%(u,t) for u,t in RECS+GUIDER)
     n+=dd+'<a href="/nyheter/">Nyheter</a><a href="/om-oss/">Om oss</a>'
     return ('<a class="skip" href="#main">Hoppa till innehållet</a><header class="top"><div class="wrap hd"><a class="logo" href="/">%s<span>Brakreditkort.se</span></a>'
             '<button class="burger" type="button" aria-label="Meny" aria-expanded="false">☰</button><nav class="nav">%s</nav></div></header>')%(LOGO,n)
@@ -122,7 +128,7 @@ def footer():
     ds=''.join('<li><a href="%s">%s</a></li>'%(u,t) for u,t in DROP[:12])
     return ('<footer class="foot"><div class="wrap fg"><div><a class="logo" href="/">%s<span>Brakreditkort.se</span></a><p>Alla bra kreditkort på en plats. Hitta det perfekta kortet för dig och spara tusentals kronor.</p></div>'
       '<div><h5>Nyheter</h5><ul>%s</ul></div><div><h5>Populära kreditkort</h5><ul>%s</ul></div><div><h5>Brakreditkort.se</h5><ul>%s</ul></div></div>'
-      '<div class="wrap disc"><p><strong>Annonslänkar:</strong> Brakreditkort.se kan få ersättning om du ansöker om ett kort eller köper en produkt via våra länkar. Det kostar dig inget extra och påverkar inte vilket pris eller vilka villkor du får. Uppgifter om ränta, avgifter och villkor kan ändras, kontrollera alltid hos kortutgivaren. Representativt exempel för kreditkort finns hos respektive kortutgivare.</p>'
+      '<div class="wrap disc"><p><strong>Att låna kostar pengar.</strong> Betalar du inte tillbaka i tid kan du få ränta, avgifter och en betalningsanmärkning.</p><p><strong>Annonslänkar:</strong> Brakreditkort.se kan få ersättning om du ansöker om ett kort eller köper en produkt via våra länkar. Det kostar dig inget extra och påverkar inte vilket pris eller vilka villkor du får. Uppgifter om ränta, avgifter och villkor kan ändras, kontrollera alltid hos kortutgivaren. Representativt exempel för kreditkort finns hos respektive kortutgivare.</p>'
       '<p>© %s Brakreditkort.se · <a href="/om-oss/">Om oss</a></p></div></footer>'
       '<dialog id="guide" aria-labelledby="gt"><form method="dialog" class="gf" id="gform"><button type="button" class="gx" aria-label="Stäng">✕</button><h2 id="gt">Hitta rätt kreditkort för dig</h2><p>Fyll i informationen för att ta fram rätt kreditkort för dig.</p>'
       '<label>💰 Månadslön före skatt<input type="range" name="lon" min="0" max="80000" step="1000" value="0" data-out="o1"></label><output id="o1">0 kr</output>'
@@ -132,7 +138,10 @@ def footer():
       '<fieldset><legend>🥇 Viktigast för mig när jag väljer kreditkort</legend><label class="ck"><input type="radio" name="prio" value="avgift"> Låg avgift</label><label class="ck"><input type="radio" name="prio" value="kredit"> Hög kredit</label><label class="ck"><input type="radio" name="prio" value="bonus"> Bra bonusprogram</label></fieldset>'
       '<button class="btn" type="submit" id="gsub">Ta fram mitt kreditkort</button><p class="gn">Du skickas vidare till kortutgivaren. Annonslänk.</p></form></dialog>'
       '<script>window.GUIDE_LINK="/till/%s";</script><script src="/js/main.js" defer></script></body></html>')%(LOGO,nw,rv,ds,'2019–2026',GUIDE['guide_lank'])
+NOTICE='<div class="kostar" role="note"><div class="wrap"><strong>Att låna kostar pengar.</strong> Använder du kredit och inte betalar tillbaka i tid kan du få ränta, avgifter och i värsta fall en betalningsanmärkning. Ta bara en kredit du är säker på att kunna betala tillbaka.</div></div>'
 def page(path,title,desc,body,cur=None,schema=None,ogimg='',crumbs=None,noindex=False):
+    if 'class="hero"' in body and path not in ('/404.html','/om-oss/','/nyheter/') and not noindex:
+        body=body.replace('</section>','</section>'+NOTICE,1)
     cr=''
     if crumbs: cr='<nav class="crumbs wrap" aria-label="Brödsmulor"><a href="/">Brakreditkort.se</a> › %s</nav>'%' › '.join(crumbs)
     write(path,head(title,desc,path,schema,ogimg,noindex)+header(cur or path)+'<main id="main">%s%s</main>'%(cr,body)+footer())
@@ -206,19 +215,21 @@ why=(
 '</ul>'
 '<div class="ctabox"><div><h3>Fortfarande inte säker på vad ett bra kreditkort är?</h3><p>Ingen fara! Vi har skapat guiden "Kreditkortsguiden" som helt utifrån dig och vad du fyller i genererar fram det bästa kreditkortet för just dig. På så vis får du ett oberoende svar om vilket kreditkort som passar dig bäst.</p><p><strong>Jämför kreditkort med Kreditkortsguiden:</strong> genom kreditkortsguiden kan du jämföra flera bra kreditkort och hitta det bästa kortet för dig. Du jämför smidigt korten och ansöker sedan direkt hos kortleverantörens hemsida.</p></div><button type="button" class="btn btn-alt" data-open="guide">Till Kreditkortsguiden</button></div>'
 )
-home=(hero('Jämför kreditkort - hitta ett bra kreditkort','Spara tusenlappar genom att välja det bästa kreditkortet för dig')
+home=(hero('Bästa kreditkortet 2026 – jämför och hitta rätt kort','Så hittar du det bästa kreditkortet: jämför effektiv ränta, årsavgift, räntefria dagar, valutapåslag och bonus')
  +sec('Bästa kreditkortet 2026 - Bank Norwegian',cards_html(['norwegian-kreditkort'])+'<p class="c"><a class="btn btn-out" href="#topplista">Visa topplistan</a></p>','best')
  +'<section class="sec"><div class="wrap two"><div><h2>Alla bra kreditkort för 2026 på Brakreditkort.se</h2><p>Välkommen till <strong>Brakreditkort</strong>! Den här sidan skapade vi för att vi själva gick vilse i kreditkort-djungeln och sökte hjälp med att hitta ett <strong>bra kreditkort</strong> för våra behov. Så därför har vi här samlat allt vi lärt oss om kreditkort med recensioner av alla bra kreditkort, tillsammans med senaste informationen och nyheterna om kreditkort. Så innan du bestämmer dig för ett kreditkort se till att läsa vår recension och se till att <strong>hitta det bästa kreditkortet för dig.</strong></p><p>Vi på Brakreditkort har tagit fram Kreditkortsguiden där du fyller i dina uppgifter och får ett kort föreslaget. Testa den genom att klicka på Kreditkortsguiden.</p>'+GL+'</div>'
  '<div><img src="%s" alt="Brakreditkort illustration" loading="lazy"></div></div></section>'%img('/wp-content/uploads/2019/05/brakreditkort-illustration-1024x768.png')
  +'<section class="sec grey" id="topplista"><div class="wrap"><h2>Bra kreditkort just nu - jämför kreditkort med oss</h2>'+cards_html(['norwegian-kreditkort','okq8-visa-kreditkort','marginalen-traveller'])
  +'<div class="cats">%s</div></div></section>'%''.join('<a href="%s">%s</a>'%(u,t) for u,t in cats)
  +'<section class="sec dark"><div class="wrap"><h2 class="c">Med ett bra kreditkort kan du spara tusenlappar</h2><p class="c big">Här är topp 6 anledningar varför du borde skaffa ett bra kreditkort idag</p><div class="reasons">%s</div></div></section>'%''.join('<div><h3>%s</h3><p>%s</p></div>'%r for r in reasons)
+ +sec('Så väljer du det bästa kreditkortet','<ul class="check pickl"><li><strong>Betalar du fakturan i sin helhet?</strong> Då spelar räntan mindre roll. Titta istället på årsavgift, bonus och räntefria dagar.</li><li><strong>Delbetalar du ibland?</strong> Då är den effektiva räntan viktigast. Se <a href="/kreditkort-med-lag-ranta/">kreditkort med låg ränta</a>.</li><li><strong>Reser du?</strong> Kolla valutapåslag, uttagsavgift och försäkringar, se <a href="/kreditkort-utan-valutapaslag/">utan valutapåslag</a> och <a href="/basta-kreditkortet-pa-resan/">resan</a>.</li><li><strong>Vill du ha bonus eller cashback?</strong> Räkna ut vad den är värd mot årsavgiften, se <a href="/bra-kreditkort-med-bonus/">bonus</a> och <a href="/kreditkort-med-cashback/">cashback</a>.</li></ul>')
+ +sec('Recensioner och guider','<div class="cats">%s</div>'%''.join('<a href="%s">%s</a>'%(u,t if u in [g[0] for g in GUIDER] else t+" kreditkort") for u,t in RECS+GUIDER),'grey')
  +sec('3 bästa kreditkorten för 2026','<p class="c">Det kan vara svårt att själv veta vad som är ett bra kreditkort. Här har vi tagit fram de 3 kreditkort som vi anser är de bästa kreditkorten för 2026. Självklart beror detta på vad du är ute efter. Det dessa 3 kreditkorten har gemensamt som är bra är att de alla är utan årsavgift.</p>'+cards_html(['norwegian-kreditkort','coop-kreditkort','marginalen-traveller']))
  +'<section class="sec"><div class="wrap content">%s</div></section>'%why
  +faq_html(faq_for('/')).replace('<section class="faq">','<section class="faq wrap">')
  +sec('Bra kreditkortstips!','<div class="pgrid">%s</div>'%''.join(post_card(p) for p in [q for q in POSTS if q['path'] in('/vad-ar-kreditkort/','/apple-card-sverige-nar-kommer-det/','/skaffa-kreditkort-sa-gor-du/')]))
  +sec('Senaste nyheterna','<div class="pgrid">%s</div>'%''.join(post_card(p) for p in POSTS[:6])))
-page('/','Jämför kreditkort - hitta ett bra kreditkort | Brakreditkort.se','Jämför kreditkort och hitta det bästa kortet för dig. Recensioner, bonus, ränta och årsavgift. Spara tusenlappar med rätt kreditkort.',home,schema={"@context":"https://schema.org","@type":"WebSite","name":"Brakreditkort.se","url":DOM})
+page('/','Bästa kreditkortet 2026 – jämför kreditkort | Brakreditkort.se','Vilket är det bästa kreditkortet 2026? Jämför ränta, årsavgift, bonus, valutapåslag och räntefria dagar, och läs våra recensioner av kreditkorten.',home,schema={"@context":"https://schema.org","@type":"WebSite","name":"Brakreditkort.se","url":DOM})
 # 404
 page('/404.html','Sidan hittades inte | Brakreditkort.se','',hero('Sidan hittades inte')+'<div class="wrap content"><p>Sidan finns inte längre. Gå till <a href="/">startsidan</a> eller <a href="/kort/">alla kreditkort</a>.</p></div>',noindex=True)
 os.rename(OUT+'/404.html/index.html',OUT+'/404x') if os.path.isdir(OUT+'/404.html') else None
