@@ -107,7 +107,7 @@ def head(title,desc,path,schema=None,ogimg='',noindex=False):
     return ('<!DOCTYPE html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
       '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s%s">%s'
       '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website"><meta property="og:url" content="%s%s">%s'
-      '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/style.css">%s</head><body>')%(
+      '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/css/style.css">%s</head><body>')%(
       esc(title),esc(desc),DOM,path,'<meta name="robots" content="noindex,follow">' if noindex else '',esc(title),esc(desc),DOM,path,
       '<meta property="og:image" content="%s%s">'%(DOM,ogimg) if ogimg else '',sc)
 def header(cur):
@@ -243,7 +243,8 @@ urls=['/']+[p['path'] for p in PAGES if p['path'] not in SKIP and '?' not in p['
 sm='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>'%''.join('<url><loc>%s%s</loc></url>'%(DOM,u) for u in sorted(set(urls)))
 open(OUT+'/sitemap.xml','w').write(sm)
 open(OUT+'/robots.txt','w').write('User-agent: *\nDisallow: /till/\nSitemap: %s/sitemap.xml\n'%DOM)
-open(OUT+'/favicon.svg','w').write(LOGO.replace('width="34" height="26"','width="64" height="64"'))
+for _f in ('favicon.svg','favicon.ico','favicon-32.png','apple-touch-icon.png'):
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets',_f),OUT+'/'+_f)
 # ---------- css/js ----------
 os.makedirs(OUT+'/css',exist_ok=True); os.makedirs(OUT+'/js',exist_ok=True)
 A=os.path.dirname(os.path.abspath(__file__))+'/assets/'
