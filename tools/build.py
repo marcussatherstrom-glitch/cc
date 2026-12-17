@@ -140,8 +140,8 @@ def footer():
       '<script>window.GUIDE_LINK="/till/%s";</script><script src="/js/main.js" defer></script></body></html>')%(LOGO,nw,rv,ds,'2019–2026',GUIDE['guide_lank'])
 NOTICE='<div class="kostar" role="note"><div class="wrap"><strong>Att låna kostar pengar.</strong> Använder du kredit och inte betalar tillbaka i tid kan du få ränta, avgifter och i värsta fall en betalningsanmärkning. Ta bara en kredit du är säker på att kunna betala tillbaka.</div></div>'
 def page(path,title,desc,body,cur=None,schema=None,ogimg='',crumbs=None,noindex=False):
-    if 'class="hero"' in body and path not in ('/404.html','/om-oss/','/nyheter/') and not noindex:
-        body=body.replace('</section>','</section>'+NOTICE,1)
+    if 'class="hero"' in body and path not in ('/','/404.html','/om-oss/','/nyheter/') and not noindex:
+        body=body+NOTICE  # längst ned i innehållet, aldrig överst
     cr=''
     if crumbs: cr='<nav class="crumbs wrap" aria-label="Brödsmulor"><a href="/">Brakreditkort.se</a> › %s</nav>'%' › '.join(crumbs)
     write(path,head(title,desc,path,schema,ogimg,noindex)+header(cur or path)+'<main id="main">%s%s</main>'%(cr,body)+footer())
@@ -225,7 +225,7 @@ home=(hero('Bästa kreditkortet 2026 – jämför och hitta rätt kort','Så hit
  +sec('Så väljer du det bästa kreditkortet','<ul class="check pickl"><li><strong>Betalar du fakturan i sin helhet?</strong> Då spelar räntan mindre roll. Titta istället på årsavgift, bonus och räntefria dagar.</li><li><strong>Delbetalar du ibland?</strong> Då är den effektiva räntan viktigast. Se <a href="/kreditkort-med-lag-ranta/">kreditkort med låg ränta</a>.</li><li><strong>Reser du?</strong> Kolla valutapåslag, uttagsavgift och försäkringar, se <a href="/kreditkort-utan-valutapaslag/">utan valutapåslag</a> och <a href="/basta-kreditkortet-pa-resan/">resan</a>.</li><li><strong>Vill du ha bonus eller cashback?</strong> Räkna ut vad den är värd mot årsavgiften, se <a href="/bra-kreditkort-med-bonus/">bonus</a> och <a href="/kreditkort-med-cashback/">cashback</a>.</li></ul>')
  +sec('Recensioner och guider','<div class="cats">%s</div>'%''.join('<a href="%s">%s</a>'%(u,t if u in [g[0] for g in GUIDER] else t+" kreditkort") for u,t in RECS+GUIDER),'grey')
  +sec('3 bästa kreditkorten för 2026','<p class="c">Det kan vara svårt att själv veta vad som är ett bra kreditkort. Här har vi tagit fram de 3 kreditkort som vi anser är de bästa kreditkorten för 2026. Självklart beror detta på vad du är ute efter. Det dessa 3 kreditkorten har gemensamt som är bra är att de alla är utan årsavgift.</p>'+cards_html(['norwegian-kreditkort','coop-kreditkort','marginalen-traveller']))
- +'<section class="sec"><div class="wrap content">%s</div></section>'%why
+ +'<section class="sec"><div class="wrap content">%s</div></section>'%why+NOTICE
  +faq_html(faq_for('/')).replace('<section class="faq">','<section class="faq wrap">')
  +sec('Bra kreditkortstips!','<div class="pgrid">%s</div>'%''.join(post_card(p) for p in [q for q in POSTS if q['path'] in('/vad-ar-kreditkort/','/apple-card-sverige-nar-kommer-det/','/skaffa-kreditkort-sa-gor-du/')]))
  +sec('Senaste nyheterna','<div class="pgrid">%s</div>'%''.join(post_card(p) for p in POSTS[:6])))
