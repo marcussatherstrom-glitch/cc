@@ -70,3 +70,6 @@ table.facts{width:100%;border-collapse:collapse;margin:18px 0}table.facts th,tab
 .pc2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:16px 0}.pc2>div{background:var(--gr);border-radius:12px;padding:16px 20px}.pc2 h3{margin:0 0 8px;color:var(--n)}
 .srcbox{background:var(--gr);border-radius:12px;padding:16px 22px;margin:28px 0;font-size:15px}.srcbox h2{margin-top:0;font-size:20px}.small{font-size:14px;opacity:.8}
 @media(max-width:700px){table.facts th,table.facts td{padding:7px 8px;font-size:14px}table.facts tbody th{width:40%}}
+
+.c-img.rot{height:110px;display:flex;align-items:center;justify-content:center}.c-img.rot img{width:110px;height:auto;max-height:none;margin:0;transform:rotate(-90deg)}
+@media(max-width:900px){.c-img.rot{height:80px}.c-img.rot img{width:80px}}

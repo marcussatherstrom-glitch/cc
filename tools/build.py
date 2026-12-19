@@ -27,6 +27,7 @@ def img(u):
 def lank(slug):
     return '/till/%s'%slug
 AFF='rel="sponsored nofollow noopener" target="_blank"'
+ROT={'coop-kreditkort'}  # bilden ligger stående i källan: vrids 90° moturs
 def card(k):
     d=CARDS.get(k)
     if not d: return ''
@@ -42,8 +43,8 @@ def card(k):
     btn='<a class="btn" href="%s" %s>%s</a>'%(href,AFF,esc(d['knapptext'] or 'Läs mer och ansök här')) if href else ''
     im='<img src="%s" alt="%s" loading="lazy">'%(img(d['bild']),esc(d['namn'])) if d['bild'] else ''
     if im and href: im='<a href="%s" %s>%s</a>'%(href,AFF,im)
-    return ('<div class="card"><div class="c-img">%s</div><div class="c-info"><h4>%s</h4><div class="stars">%s</div><ul class="pros">%s</ul></div>'
-            '<div class="c-facts"><ul>%s</ul></div><div class="c-btn">%s%s</div></div>')%(im,esc(d['namn']),stars,pros,facts,btn,rev)
+    return ('<div class="card"><div class="c-img%s">%s</div><div class="c-info"><h4>%s</h4><div class="stars">%s</div><ul class="pros">%s</ul></div>'
+            '<div class="c-facts"><ul>%s</ul></div><div class="c-btn">%s%s</div></div>')%(' rot' if k in ROT else '',im,esc(d['namn']),stars,pros,facts,btn,rev)
 def cards_for_table(tid): return ''.join(card(k) for k in TABLES.get(str(tid),[]))
 def cards_html(keys): return '<div class="cards">%s</div>'%''.join(card(k) for k in keys)
 
