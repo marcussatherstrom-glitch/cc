@@ -59,6 +59,7 @@ Redirect 301 /till/komplett-kreditkort /kort/
 Redirect 301 /till/pfc /kort/
 Redirect 301 /till/rocker /kort/
 Redirect 301 /till/kort-startsida /kort/
+Redirect 301 /till/shell /kort/
 Redirect 302 /till/norwegian-kreditkort https://go.adt256.com/t/t?a=1915357986&as=1340726847&t=2&tk=1
 Redirect 302 /till/remember-kreditkort https://track.adtraction.com/t/t?a=1882086706&as=1340726847&t=2&tk=1
 Redirect 302 /till/santander-kreditkort https://track.adtraction.com/t/t?a=1057230978&as=1340726847&t=2&tk=1&url=https://kortio.se/santander-consumer-bank/mitt-kort-fran-santander-consumer-bank/
@@ -72,7 +73,6 @@ Redirect 302 /till/ecster https://track.adtraction.com/t/t?a=1057230978&as=13407
 Redirect 302 /till/rebilla-kreditkort https://www.rebilla.com/se/rebilla-card-onboarding/onboarding/#/card/apply
 Redirect 302 /till/lunar-kreditkort https://lunar.app/se/
 Redirect 302 /till/revolut-premium https://revolut.ngih.net/6j3JE
-Redirect 302 /till/shell https://track.adtraction.com/t/t?a=1057230978&as=1340726847&t=2&tk=1&url=https://kortio.se/ikano-bank/shell-mastercard/
 Redirect 302 /till/preem-mastercard https://track.adtraction.com/t/t?a=1057230978&as=1340726847&t=2&tk=1&url=https://kortio.se/ikano-bank/preem-mastercard/
 Redirect 302 /till/extralanet https://go.adt267.com/t/t?a=1340812812&as=1340726847&t=2&tk=1
 Redirect 302 /till/circle-k-mastercard https://track.adtraction.com/t/t?a=1057230978&as=1340726847&t=2&tk=1&url=https://kortio.se/seb-kort/circle-k-mastercard/
