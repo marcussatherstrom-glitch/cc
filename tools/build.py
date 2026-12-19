@@ -27,7 +27,7 @@ def img(u):
 def lank(slug):
     return '/till/%s'%slug
 AFF='rel="sponsored nofollow noopener" target="_blank"'
-ROT={'coop-kreditkort'}  # bilden ligger stående i källan: vrids 90° moturs
+ROT=set()
 def card(k):
     d=CARDS.get(k)
     if not d: return ''
