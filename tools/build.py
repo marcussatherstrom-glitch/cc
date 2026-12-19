@@ -89,7 +89,7 @@ for p in SIDOR: p['content']=p['body']
 PAGES=[p for p in SIDOR if p['typ']=='page']
 POSTS=sorted([p for p in SIDOR if p['typ']=='post'],key=lambda p:p['date'],reverse=True)
 FAQ=[(f['q'],f['a'],f['slug']) for f in json.load(open(OUT+'/content/faq.json',encoding='utf-8'))]
-FAQMAP={'/kreditkort-med-cashback/':['cashback'],'/basta-bensinkorten/':['tanka','bensin'],'/betala-med-mobilen/':['mobil','blippa'],'/kort/rocker-plus/':['rocker'],'/kort/gekaskortet/':['gekas','gekåskortet'],'/kreditkort-utan-uc/':['uc']}
+FAQMAP={'/kreditkort-med-cashback/':['cashback'],'/basta-bensinkorten/':['tanka','bensin'],'/betala-med-mobilen/':['mobil','blippa'],'/kort/gekaskortet/':['gekas','gekåskortet'],'/kreditkort-utan-uc/':['uc']}
 def faq_for(path):
     kws=FAQMAP.get(path)
     if path=='/': return [f for f in FAQ if not any(k in (f[0]+f[2]).lower() for ks in FAQMAP.values() for k in ks) or f[2] in('vad-ar-blippa','vilket-kreditkort-ar-bast')][:10]
@@ -105,7 +105,7 @@ NAV=[('/','Brakreditkort.se'),('/kort/','Alla kreditkort')]
 DROP=[('/bra-kreditkort-med-bonus/','Kreditkort med bonus'),('/kreditkort-utan-avgift/','Kreditkort utan avgift'),('/kreditkort-med-cashback/','Kreditkort med cashback'),('/kreditkort-med-lag-ranta/','Kreditkort med låg ränta'),('/kreditkort-utan-uc/','Kreditkort utan UC'),('/kreditkort-utan-inkomst/','Kreditkort utan inkomst'),('/kreditkort-utan-valutapaslag/','Kreditkort utan valutapåslag'),('/basta-kreditkortet-pa-resan/','Bästa kreditkortet på resan'),('/kreditkort-student-basta/','Kreditkort för studenter'),('/basta-kreditkortet-for-rabatter/','Kreditkort för rabatter'),('/basta-bensinkorten/','Bensinkort'),('/foretagskort/','Företagskort'),('/betalkort/','Betalkort'),('/bankkort-barn/','Bankkort till barn'),('/betala-med-mobilen/','Betala med mobilen')]
 RECS=[('/klarna-kreditkort/','Klarna'),('/forex-kreditkort/','Forex'),('/seb-kreditkort/','SEB'),('/swedbank-kreditkort/','Swedbank'),('/sas-eurobonus-kreditkort/','SAS EuroBonus'),('/nordea-kreditkort/','Nordea')]
 GUIDER=[('/kreditkort-med-betalningsanmarkning/','Kreditkort med betalningsanmärkning'),('/kreditkort-med-lounge-access/','Kreditkort med lounge access'),('/ta-ut-pengar-med-kreditkort/','Ta ut pengar med kreditkort'),('/virtuellt-kreditkort/','Virtuellt kreditkort')]
-REVS=[('/kort/norwegian-kreditkort/','Norwegian Kreditkort'),('/kort/remember-kreditkort/','Re:member kreditkort'),('/kort/marginalen-traveller-kreditkort/','Marginalen Traveller'),('/kort/okq8-kreditkort/','OKQ8 kreditkort'),('/kort/revolut-standard/','Revolut Standard'),('/kort/komplett-kreditkort/','Komplett kreditkort'),('/kort/collector-easycard-kreditkort/','Collector Easycard'),('/kort/rocker-plus/','Rockerkort Plus'),('/kort/gekaskortet/','Gekåskortet')]
+REVS=[('/kort/norwegian-kreditkort/','Norwegian Kreditkort'),('/kort/remember-kreditkort/','Re:member kreditkort'),('/kort/marginalen-traveller-kreditkort/','Marginalen Traveller'),('/kort/revolut-standard/','Revolut Standard'),('/kort/collector-easycard-kreditkort/','Collector Easycard'),('/kort/gekaskortet/','Gekåskortet')]
 LOGO='<svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><rect width="34" height="26" rx="4" fill="#38b24a"/><rect y="5" width="34" height="5" fill="#1d2a2f"/><rect x="4" y="16" width="14" height="3" rx="1.5" fill="#fff"/></svg>'
 def head(title,desc,path,schema=None,ogimg='',noindex=False):
     sc='<script type="application/ld+json">%s</script>'%json.dumps(schema,ensure_ascii=False) if schema else ''

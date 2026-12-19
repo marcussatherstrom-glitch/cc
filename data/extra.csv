@@ -1,9 +1,9 @@
 path;url;kod;aktiv
 /kreditkortsguiden-resultat;https://aslinkhub.com/?cid=2960&pid=47944&productGroup=BNCreditcard&media_id=106459;302;ja
-/okq8-ger-gratis-bensin;/kort/okq8-kreditkort/;301;ja
+/okq8-ger-gratis-bensin;/kort/;301;ja
 /fa-500-kronor-att-handla-for;/kort/;301;ja
 /20-rabatt-till-kanarieoarna;/basta-kreditkortet-pa-resan/;301;ja
-/komplett-kreditkort-rantefritt;/kort/komplett-kreditkort/;301;ja
+/komplett-kreditkort-rantefritt;/kort/;301;ja
 /revolut-i-sverige;/kort/revolut-standard/;301;ja
 /40-okning-i-nathandeln;/nyheter/;301;ja
 /ut-och-resa-i-coronatider;/basta-kreditkortet-pa-resan/;301;ja
@@ -19,8 +19,8 @@ path;url;kod;aktiv
 /datum-pengar-tillbaka-pa-skatten;/nyheter/;301;ja
 /3-anledningar-till-att-ta-taget-i-sommar;/nyheter/;301;ja
 /arbeta-som-skribent-pa-distans;/nyheter/;301;ja
-/bynk-lanserar-kort-rocker-kort;/kort/rocker-plus/;301;ja
-/p-f-c-kommer-med-nyheter;/pfc-kort-fa-koll-pa-ekonomin/;301;ja
+/bynk-lanserar-kort-rocker-kort;/kort/;301;ja
+/p-f-c-kommer-med-nyheter;/kort/;301;ja
 /revolut-metal-nya;/kort/revolut-standard/;301;ja
 /lunar-kreditkort-trendigaste-kortet;/nyheter/;301;ja
 /blippa-kreditkort-pa-iphone-apple-lanserar-tap-to-pay;/betala-med-mobilen/;301;ja
@@ -36,3 +36,12 @@ path;url;kod;aktiv
 /bra-tips-infor-green-friday;/kreditkort-med-cashback/;301;ja
 /revolut-apple-pay;/kort/revolut-standard/;301;ja
 /vad-ar-ecster-kreditkort;/kort/;301;ja
+/kort/okq8-kreditkort;/kort/;301;ja
+/kort/komplett-kreditkort;/kort/;301;ja
+/kort/rocker-plus;/kort/;301;ja
+/pfc-kort-fa-koll-pa-ekonomin;/kort/;301;ja
+/till/OKQ8;/kort/;301;ja
+/till/komplett-kreditkort;/kort/;301;ja
+/till/pfc;/kort/;301;ja
+/till/rocker;/kort/;301;ja
+/till/kort-startsida;/kort/;301;ja
