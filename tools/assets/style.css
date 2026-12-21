@@ -73,3 +73,5 @@ table.facts{width:100%;border-collapse:collapse;margin:18px 0}table.facts th,tab
 
 .c-img.rot{height:110px;display:flex;align-items:center;justify-content:center}.c-img.rot img{width:110px;height:auto;max-height:none;margin:0;transform:rotate(-90deg)}
 @media(max-width:900px){.c-img.rot{height:80px}.c-img.rot img{width:80px}}
+
+.sambla-box{background:#f3f7fb;border:1px solid #d9e3ee;border-radius:12px;padding:20px 24px;margin:28px 0;text-align:center}.sambla-box h2{margin-top:0}

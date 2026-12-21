@@ -84,8 +84,8 @@ def render(c):
 
 SIDOR=json.load(open(OUT+'/content/sidor.json',encoding='utf-8'))
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import nya_sidor, nya_lan
-SIDOR+=nya_sidor.NEW+nya_lan.NEW
+import nya_sidor, nya_lan, nya_sambla
+SIDOR+=nya_sidor.NEW+nya_lan.NEW+nya_sambla.NEW
 for p in SIDOR: p['content']=p['body']
 PAGES=[p for p in SIDOR if p['typ']=='page']
 POSTS=sorted([p for p in SIDOR if p['typ']=='post'],key=lambda p:p['date'],reverse=True)
@@ -171,6 +171,7 @@ for p in PAGES:
         body=re.sub(r'<img [^>]*>','',body,count=1)
         body=re.sub(r'<a class="btn btn-inline"[^>]*>Ansök nu</a>','',body,count=1)
     if path=='/kort/': top=''
+    if path in nya_sambla.BOXPATHS: body+=nya_sambla.BOX
     fq=faq_html(faq_for(path))
     h1=esc(p['title'])
     page(path,p['mtitle'],p['mdesc'] or re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',body))[:155],
@@ -221,7 +222,7 @@ home=(hero('Bästa kreditkortet 2026 – jämför och hitta rätt kort','Så hit
  +'<section class="sec"><div class="wrap two"><div><h2>Alla bra kreditkort för 2026 på Brakreditkort.se</h2><p>Välkommen till <strong>Brakreditkort</strong>! Den här sidan skapade vi för att vi själva gick vilse i kreditkort-djungeln och sökte hjälp med att hitta ett <strong>bra kreditkort</strong> för våra behov. Så därför har vi här samlat allt vi lärt oss om kreditkort med recensioner av alla bra kreditkort, tillsammans med senaste informationen och nyheterna om kreditkort. Så innan du bestämmer dig för ett kreditkort se till att läsa vår recension och se till att <strong>hitta det bästa kreditkortet för dig.</strong></p><p>Vi på Brakreditkort har tagit fram Kreditkortsguiden där du fyller i dina uppgifter och får ett kort föreslaget. Testa den genom att klicka på Kreditkortsguiden.</p>'+GL+'</div>'
  '<div><img src="%s" alt="Brakreditkort illustration" loading="lazy"></div></div></section>'%img('/wp-content/uploads/2019/05/brakreditkort-illustration-1024x768.png')
  +'<section class="sec grey" id="topplista"><div class="wrap"><h2>Bra kreditkort just nu - jämför kreditkort med oss</h2>'+cards_html(['norwegian-kreditkort','coop-kreditkort','marginalen-traveller'])
- +'<div class="cats">%s</div></div></section>'%''.join('<a href="%s">%s</a>'%(u,t) for u,t in cats)
+ +'<div class="cats">%s</div>'%''.join('<a href="%s">%s</a>'%(u,t) for u,t in cats)+nya_sambla.BOX+'</div></section>'
  +'<section class="sec dark"><div class="wrap"><h2 class="c">Med ett bra kreditkort kan du spara tusenlappar</h2><p class="c big">Här är topp 6 anledningar varför du borde skaffa ett bra kreditkort idag</p><div class="reasons">%s</div></div></section>'%''.join('<div><h3>%s</h3><p>%s</p></div>'%r for r in reasons)
  +sec('Så väljer du det bästa kreditkortet','<ul class="check pickl"><li><strong>Betalar du fakturan i sin helhet?</strong> Då spelar räntan mindre roll. Titta istället på årsavgift, bonus och räntefria dagar.</li><li><strong>Delbetalar du ibland?</strong> Då är den effektiva räntan viktigast. Se <a href="/kreditkort-med-lag-ranta/">kreditkort med låg ränta</a>.</li><li><strong>Reser du?</strong> Kolla valutapåslag, uttagsavgift och försäkringar, se <a href="/kreditkort-utan-valutapaslag/">utan valutapåslag</a> och <a href="/basta-kreditkortet-pa-resan/">resan</a>.</li><li><strong>Vill du ha bonus eller cashback?</strong> Räkna ut vad den är värd mot årsavgiften, se <a href="/bra-kreditkort-med-bonus/">bonus</a> och <a href="/kreditkort-med-cashback/">cashback</a>.</li></ul>')
  +sec('Recensioner och guider','<div class="cats">%s</div>'%''.join('<a href="%s">%s</a>'%(u,t if u in [g[0] for g in GUIDER] else t+" kreditkort") for u,t in RECS+GUIDER),'grey')
