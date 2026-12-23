@@ -1,8 +1,8 @@
 # Amex-sida. Uppgifter hämtade från American Express egna svenska webbplats 2026-12-23.
 import html
-from nya_sidor import facts,srcs,rel,esc
+from nya_sidor import facts,srcs,rel,esc,amexbox
 CH='23 december 2026'
-def lite(): return '<p class="small">Brakreditkort.se har ingen affiliatelänk till American Express i dagsläget. Länkarna går till American Express egen webbplats.</p>'
+def lite(): return '<p class="small">Länkarna till övriga Amex-kort går till American Express egen webbplats. Endast SAS Amex Premium har en inbjudningslänk från Brakreditkort.se.</p>'
 AX='https://www.americanexpress.com/se/kreditkort/'
 rows=lambda L:'<table class="facts"><thead><tr><th>Kort</th><th>Medlemsavgift</th><th>Poäng och förmåner</th></tr></thead><tbody>%s</tbody></table>'%''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>'%r for r in L)
 body=('<p class="lede">American Express (Amex) har flera kort i Sverige, från ett enkelt cashbackkort för vardagen till dyra premiumkort för resenärer. Här är en översikt över de vanligaste korten, vad de kostar och vem de passar.</p>'
@@ -22,6 +22,7 @@ body=('<p class="lede">American Express (Amex) har flera kort i Sverige, från e
  '<p>Kortet ger 1,25 % cashback på alla köp. Eftersom avgiften är 420 kr per år behöver du handla för 33 600 kr per år (420 / 0,0125) för att cashbacken ska täcka avgiften. Allt över det är en vinst.</p>'
  '<h3>Du flyger med SAS: SAS Amex Classic, Premium eller Elite</h3>'
  '<p>SAS-korten ger EuroBonus-poäng på varje köp, och ju dyrare kort, desto fler poäng per 100 kr och fler förmåner. Premium har en 2-för-1-resa per år och Elite två. Räkna på hur många poäng du faktiskt skulle tjäna på ett år och vad de är värda för dig. Läs mer i vår guide om <a href="/sas-eurobonus-kreditkort/">SAS EuroBonus kreditkort</a>.</p>'
+ +amexbox()+
  '<h3>Du reser mycket och vill ha lounge: Platinum</h3>'
  '<p>Platinum Card kostar 9 000 kr per år, men ger tillgång till över 1 550 flygplatslounger, Fast Track och en omfattande reseförsäkring för hela familjen. Det lönar sig bara om du verkligen använder förmånerna. Jämför med <a href="/kreditkort-med-lounge-access/">andra kort med lounge access</a>.</p>'
  '<h3>Du vill samla flexibla poäng: Gold Card</h3>'

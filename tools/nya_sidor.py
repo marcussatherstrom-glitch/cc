@@ -9,6 +9,9 @@ def srcs(items):
     return ('<div class="srcbox"><h2>Källor och uppdatering</h2><p>Uppgifterna är hämtade från utgivarnas egna webbplatser och kontrollerades %s. Räntor, avgifter och villkor ändras – kontrollera alltid aktuella uppgifter och det representativa exemplet hos kortutgivaren innan du ansöker.</p><ul>%s</ul></div>')%(CHECKED,li)
 def rel(links):
     return '<h2>Läs mer</h2><ul class="check">%s</ul>'%''.join('<li><a href="%s">%s</a></li>'%l for l in links)
+AMX='rel="sponsored nofollow noopener" target="_blank"'
+def amexbox(): return ('<p><a class="btn" href="/till/amex-inbjudan" '+AMX+'>Ansök via inbjudan till SAS Amex Premium</a></p>'
+ '<p class="small">Det här är en inbjudningslänk till SAS Amex Premium. Den som blir inbjuden får en bonus enligt American Express villkor. Kontrollera bonusens storlek och villkor hos American Express innan du ansöker. Brakreditkort.se kan få en belöning om du ansöker via länken.</p>')
 def lite(): return '<p class="small">Brakreditkort.se har ingen affiliatelänk till detta kort i dagsläget. Länkarna går till kortutgivarens egen sida.</p>'
 
 P=[]
@@ -80,7 +83,7 @@ add('/sas-eurobonus-kreditkort/','SAS EuroBonus kreditkort – Mastercard och Am
  +'<h2>SAS Amex Premium</h2>'+facts([('Avgift','150 kr per månad (1 800 kr per år)'),('Nominell ränta','17,99 %. Kontantuttag 20,99 %'),('Effektiv ränta','22,43 % (130 000 kr över 12 månader)'),('Räntefritt','Upp till 55 dagar'),('Poäng','15 EuroBonus-poäng per 100 kr på alla köp, inte på kontantuttag eller valutaväxling'),('2 för 1-resa','En gång per år om du handlar för minst 150 000 kr per kalenderår'),('Reseförsäkring','Gäller när minst 75 % av resan (transport och boende) betalas med kortet'),('Välkomsterbjudande','Gäller bara dig som inte varit Amex-medlem de senaste 12 månaderna')])
  +'<h2>Lönar det sig?</h2><p>Med 15 poäng per 100 kr ger 150 000 kr i spend 22 500 poäng. Årsavgiften på 1 800 kr motsvarar alltså 8 kr per 100 poäng innan du ens flugit. Det är räkneexempel, inte en värdering av poängen. Värdet beror på vad du löser in dem mot. Det finns kreditkort med lägre kostnad och poäng i andra program, se <a href="/bra-kreditkort-med-bonus/">kreditkort med bonus</a> och <a href="/norwegian-bonusprogram-allt-du-behover-veta/">Norwegians bonusprogram</a>.</p>'
  +'<p><strong>Tänk på:</strong> räntan på dessa kort är hög. Poängen är bara värda något om du betalar fakturan i sin helhet varje månad.</p>'
- +lite()+rel([('/bra-kreditkort-med-bonus/','Kreditkort med bonus'),('/basta-kreditkortet-pa-resan/','Bästa kreditkortet på resan'),('/kreditkort-med-lounge-access/','Kreditkort med lounge access')])
+ +amexbox()+rel([('/bra-kreditkort-med-bonus/','Kreditkort med bonus'),('/basta-kreditkortet-pa-resan/','Bästa kreditkortet på resan'),('/kreditkort-med-lounge-access/','Kreditkort med lounge access')])
  +srcs([('https://saseurobonusmastercard.se/doc/se/SAPI0W-premium-secci-SE.pdf','SAS EuroBonus World Mastercard Premium – standardiserad konsumentkreditinformation'),('https://www.americanexpress.com/se/kreditkort/sas-eurobonus-premium/','American Express – SAS Amex Premium'),('https://www.americanexpress.com/content/dam/amex/se/documents/medlemsvillkor/kreditkort.pdf','American Express – Medlemsvillkor'),('https://kort.trygghansa.se/siteassets/cards/partnerkort/villkor/sasse.pdf','Trygg-Hansa – Försäkringsvillkor SAS-kort')]))
 
 # ---------------- NORDEA ----------------
