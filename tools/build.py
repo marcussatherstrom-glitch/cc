@@ -84,8 +84,8 @@ def render(c):
 
 SIDOR=json.load(open(OUT+'/content/sidor.json',encoding='utf-8'))
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import nya_sidor, nya_lan, nya_sambla
-SIDOR+=nya_sidor.NEW+nya_lan.NEW+nya_sambla.NEW
+import nya_sidor, nya_lan, nya_sambla, nya_amex
+SIDOR+=nya_sidor.NEW+nya_lan.NEW+nya_sambla.NEW+nya_amex.NEW
 for p in SIDOR: p['content']=p['body']
 PAGES=[p for p in SIDOR if p['typ']=='page']
 POSTS=sorted([p for p in SIDOR if p['typ']=='post'],key=lambda p:p['date'],reverse=True)
@@ -105,7 +105,7 @@ def faq_html(fs):
 NAV=[('/','Brakreditkort.se'),('/kort/','Alla kreditkort')]
 DROP=[('/bra-kreditkort-med-bonus/','Kreditkort med bonus'),('/kreditkort-utan-avgift/','Kreditkort utan avgift'),('/kreditkort-med-cashback/','Kreditkort med cashback'),('/kreditkort-med-lag-ranta/','Kreditkort med låg ränta'),('/kreditkort-utan-uc/','Kreditkort utan UC'),('/kreditkort-utan-inkomst/','Kreditkort utan inkomst'),('/kreditkort-utan-valutapaslag/','Kreditkort utan valutapåslag'),('/basta-kreditkortet-pa-resan/','Bästa kreditkortet på resan'),('/kreditkort-student-basta/','Kreditkort för studenter'),('/basta-kreditkortet-for-rabatter/','Kreditkort för rabatter'),('/basta-bensinkorten/','Bensinkort'),('/foretagskort/','Företagskort'),('/betalkort/','Betalkort'),('/bankkort-barn/','Bankkort till barn'),('/betala-med-mobilen/','Betala med mobilen')]
 RECS=[('/klarna-kreditkort/','Klarna'),('/forex-kreditkort/','Forex'),('/seb-kreditkort/','SEB'),('/swedbank-kreditkort/','Swedbank'),('/sas-eurobonus-kreditkort/','SAS EuroBonus'),('/nordea-kreditkort/','Nordea')]
-GUIDER=[('/kreditkort-med-betalningsanmarkning/','Kreditkort med betalningsanmärkning'),('/kreditkort-med-lounge-access/','Kreditkort med lounge access'),('/ta-ut-pengar-med-kreditkort/','Ta ut pengar med kreditkort'),('/virtuellt-kreditkort/','Virtuellt kreditkort')]
+GUIDER=[('/kreditkort-med-betalningsanmarkning/','Kreditkort med betalningsanmärkning'),('/kreditkort-med-lounge-access/','Kreditkort med lounge access'),('/amex-kort/','Amex-kort: vilket ska du välja?'),('/ta-ut-pengar-med-kreditkort/','Ta ut pengar med kreditkort'),('/virtuellt-kreditkort/','Virtuellt kreditkort')]
 REVS=[('/kort/norwegian-kreditkort/','Norwegian Kreditkort'),('/kort/remember-kreditkort/','Re:member kreditkort'),('/kort/marginalen-traveller-kreditkort/','Marginalen Traveller'),('/kort/revolut-standard/','Revolut Standard'),('/kort/collector-easycard-kreditkort/','Collector Easycard'),('/kort/gekaskortet/','Gekåskortet')]
 LOGO='<svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><rect width="34" height="26" rx="4" fill="#38b24a"/><rect y="5" width="34" height="5" fill="#1d2a2f"/><rect x="4" y="16" width="14" height="3" rx="1.5" fill="#fff"/></svg>'
 def head(title,desc,path,schema=None,ogimg='',noindex=False):
